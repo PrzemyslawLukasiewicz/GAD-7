@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>GAD-7 – Kwestionariusz Lęku Uogólnionego</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; line-height: 1.6; }
+    h1 { font-size: 24px; color: #333; }
+    select { width: 100%; padding: 5px; margin-bottom: 20px; }
+    button { padding: 10px 20px; font-size: 16px; }
+    #result { margin-top: 30px; font-size: 20px; font-weight: bold; color: #006400; }
+  </style>
+</head>
+<body>
+  <h1>GAD-7 – Kwestionariusz Lęku Uogólnionego</h1>
+  <form id="gadForm">
+    <p>Jak często w ciągu ostatnich 2 tygodni dokuczały Panu/Pani następujące problemy?</p>
+
+    <p>1. Czuł(a) się Pan(i) podenerwowany(a), niespokojny(a), mocno spięty(a)</p>
+    <select name="q1">
+      <option value="0">0 – Wcale nie dokuczały</option>
+      <option value="1">1 – Kilka dni</option>
+      <option value="2">2 – Więcej niż połowę dni</option>
+      <option value="3">3 – Niemal codziennie</option>
+    </select>
+
+    <p>2. Nie mógł(a) Pan(i) przestać się martwić albo zapanować nad tym</p>
+    <select name="q2">
+      <option value="0">0 – Wcale nie dokuczały</option>
+      <option value="1">1 – Kilka dni</option>
+      <option value="2">2 – Więcej niż połowę dni</option>
+      <option value="3">3 – Niemal codziennie</option>
+    </select>
+
+    <p>3. Za bardzo się Pan(i) martwił(a) różnymi rzeczami</p>
+    <select name="q3">
+      <option value="0">0 – Wcale nie dokuczały</option>
+      <option value="1">1 – Kilka dni</option>
+      <option value="2">2 – Więcej niż połowę dni</option>
+      <option value="3">3 – Niemal codziennie</option>
+    </select>
+
+    <p>4. Miał(a) Pan(i) trudności z relaksowaniem się</p>
+    <select name="q4">
+      <option value="0">0 – Wcale nie dokuczały</option>
+      <option value="1">1 – Kilka dni</option>
+      <option value="2">2 – Więcej niż połowę dni</option>
+      <option value="3">3 – Niemal codziennie</option>
+    </select>
+
+    <p>5. Był(a) Pan(i) tak niespokojny(a), że nie mógł(a) usiedzieć na miejscu</p>
+    <select name="q5">
+      <option value="0">0 – Wcale nie dokuczały</option>
+      <option value="1">1 – Kilka dni</option>
+      <option value="2">2 – Więcej niż połowę dni</option>
+      <option value="3">3 – Niemal codziennie</option>
+    </select>
+
+    <p>6. Łatwo stawał(a) się Pan(i) rozdrażniony(a) lub poirytowany(a)</p>
+    <select name="q6">
+      <option value="0">0 – Wcale nie dokuczały</option>
+      <option value="1">1 – Kilka dni</option>
+      <option value="2">2 – Więcej niż połowę dni</option>
+      <option value="3">3 – Niemal codziennie</option>
+    </select>
+
+    <p>7. Obawiał(a) się Pan(i), tak jakby miało się stać coś strasznego</p>
+    <select name="q7">
+      <option value="0">0 – Wcale nie dokuczały</option>
+      <option value="1">1 – Kilka dni</option>
+      <option value="2">2 – Więcej niż połowę dni</option>
+      <option value="3">3 – Niemal codziennie</option>
+    </select>
+
+    <button type="button" onclick="calculateScore()">Pokaż wynik</button>
+  </form>
+  <div id="result"></div>
+
+  <script>
+    function calculateScore() {
+      let form = document.getElementById('gadForm');
+      let total = 0;
+      for (let i = 0; i < form.elements.length; i++) {
+        if (form.elements[i].tagName === "SELECT") {
+          total += parseInt(form.elements[i].value);
+        }
+      }
+      document.getElementById('result').innerText = "Twój wynik GAD-7: " + total + " punktów.";
+    }
+  </script>
+</body>
+</html>
